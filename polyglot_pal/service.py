@@ -1,10 +1,21 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+
 from .core import Agent
 from .tools import TOOLS
+
 app = FastAPI(title="Polyglot Pal (actuals)")
-class RunRequest(BaseModel): task: str
+
+
+class RunRequest(BaseModel):
+    task: str
+
+
 @app.post("/run")
-async def run(req: RunRequest): return await Agent().run(TOOLS, req.task)
+async def run(req: RunRequest):
+    return await Agent().run(TOOLS, req.task)
+
+
 @app.get("/health")
-async def health(): return {"status":"ok"}
+async def health():
+    return {"status": "ok"}
